@@ -72,11 +72,12 @@ export default function Home() {
     let active = true;
     const update = async () => {
       try {
-        const response = await fetch('https://api.prlscan.com/v1/market/prl');
+        const response = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=pearl-2&vs_currencies=usd');
         if (!response.ok) throw new Error('Market request failed');
         const data = await response.json();
-        if (typeof data.price_usd !== 'number' || !Number.isFinite(data.price_usd) || data.price_usd <= 0) throw new Error('Invalid market price');
-        if (active) { setPrice(data.price_usd); setPriceFailed(false); }
+        const usdPrice = data?.['pearl-2']?.usd;
+        if (typeof usdPrice !== 'number' || !Number.isFinite(usdPrice) || usdPrice <= 0) throw new Error('Invalid market price');
+        if (active) { setPrice(usdPrice); setPriceFailed(false); }
       } catch {
         if (active) setPriceFailed(true);
       }
