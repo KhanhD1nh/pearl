@@ -3,7 +3,7 @@
     "name": "Pearl Wallet",
     "slug": "pearl-ios-wallet",
     "version": "1.0.0",
-    "runtimeVersion": "pearl-ios-ota-1",
+    "runtimeVersion": "pearl-ios-ota-2",
     "updates": {
       "url": "https://pearl-wallet-ota.dgkhanh2003.workers.dev",
       "checkAutomatically": "NEVER",
